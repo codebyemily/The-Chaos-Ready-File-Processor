@@ -10,7 +10,14 @@ class JSONParser:
     def parse(self, line):
         try:
             obj = json.loads(line)
-            return obj
+            return {
+                "timestamp": obj["timestamp"],
+                "level": obj["level"],
+                "service": obj["service"],
+                "message": obj["message"],
+                "user_id": obj["user_id"],
+                "latency_ms": obj["latency_ms"]
+            }
         except:
             return None
 
@@ -57,7 +64,7 @@ if __name__ == "__main__":
     if not client.is_initialized():
         print("SDK failed to initialize")
         exit()
-
+        
     context = Context.create('log-processor')
     flag_value = client.variation("parsing-strategy", context, False)
     print(f"Our first feature flag is: {flag_value}")
